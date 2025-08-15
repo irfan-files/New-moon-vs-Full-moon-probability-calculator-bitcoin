@@ -1,0 +1,28 @@
+#python moon_btc_backtest_report.py
+#Default (BTC, 7 hari, 5%)
+
+#python moon_btc_backtest_report.py --pair ETH-USD --window 14 --threshold 0.07 --export-raw
+#ETH, window 14 hari, threshold 7%, ekspor raw:
+
+#Ganti tanggal & prefix, tanpa PDF, histogram lebih halus:
+#python moon_btc_backtest_report.py --start 2016-01-01 --end 2025-08-01 --prefix eth14 --no-pdf --bins 100 --range 0.4
+
+
+--phase-window W → ambil semua tanggal dalam ±W hari dari tiap event (New/Full) sebagai titik awal sample (tanpa duplikat).
+
+--regime {all,bull,bear} + --ma N → saring sample berdasarkan rezim harga vs MA-N (default MA200).
+
+bull: Close ≥ MA
+
+bear: Close < MA
+
+all: tanpa filter {
+
+  example:
+
+  # Window 14 hari, threshold 7%, fase-window ±3 hari, hanya di rezim bull (MA200)
+python moon_btc_backtest_report.py \
+  --pair BTC-USD --window 14 --threshold 0.07 \
+  --phase-window 3 --regime bull --ma 200 --export-raw
+
+}
